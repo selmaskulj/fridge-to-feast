@@ -1,0 +1,40 @@
+name: Fridge to Feast CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  provjera-koda:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Preuzimanje koda sa repozitorija
+        uses: actions/checkout@v4
+
+      - name: Postavljanje Node.js okruženja
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Provjera Backend paketa i sintakse
+        run: |
+          if [ -d "backend" ]; then
+            cd backend
+            npm install
+            node --check server.js
+          else
+            echo "Backend folder jos nije kreiran - preskacem."
+          fi
+
+      - name: Provjera Frontend build-a
+        run: |
+          if [ -d "frontend" ]; then
+            cd frontend
+            npm install
+            npm run build
+          else
+            echo "Frontend folder jos nije kreiran - preskacem."
+          fi
