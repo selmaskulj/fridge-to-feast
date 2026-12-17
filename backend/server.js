@@ -3,6 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const receptRoutes = require('./routes/receptRoutes');
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.get('/api/test', async (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/recepti', receptRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
