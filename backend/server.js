@@ -3,11 +3,13 @@ const cors = require('cors');
 require('dotenv').config();
 const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const pretragaRoutes = require('./routes/pretragaRoutes');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/pretraga', pretragaRoutes);
 
 // Testna ruta za provjeru rada servera i konekcije sa bazom
 app.get('/api/test', async (req, res) => {
