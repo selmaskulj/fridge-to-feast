@@ -2,8 +2,11 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 const pool = require('./config/db');
+
 const authRoutes = require('./routes/authRoutes');
 const pretragaRoutes = require('./routes/pretragaRoutes');
+const receptRoutes = require('./routes/receptRoutes');
+const sastojakRoutes = require('./routes/sastojakRoutes');
 
 const app = express();
 
@@ -24,7 +27,10 @@ app.get('/api/test', async (req, res) => {
   }
 });
 
+// Glavne API rute
 app.use('/api/auth', authRoutes);
+app.use('/api/recepti', receptRoutes);
+app.use('/api/sastojci', sastojakRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
