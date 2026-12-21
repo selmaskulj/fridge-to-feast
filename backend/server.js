@@ -31,6 +31,7 @@ app.get('/api/test', async (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/recepti', receptRoutes);
 app.use('/api/sastojci', sastojakRoutes);
+app.use('/api/pretraga', pretragaRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
