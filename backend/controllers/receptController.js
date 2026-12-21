@@ -1,8 +1,34 @@
 const receptModel = require('../models/receptModel');
 
+const DOZVOLJENE_KATEGORIJE = ['doručak', 'ručak', 'večera', 'desert'];
+
 const getAll = async (req, res) => {
   try {
-    const recepti = await receptModel.getAllRecepti();
+    const rawKategorija = req.query.kategorija?.trim().toLowerCase();
+    const rawMaxVrijeme = req.query.max_vrijeme ?? req.query.vrijeme_pripreme;
+
+    let kategorija;
+    if (rawKategorija) {
+      if (!DOZVOLJENE_KATEGORIJE.includes(rawKategorija)) {
+        return res.status(400).json({
+          message: 'Neispravna kategorija. Dozvoljene su: doručak, ručak, večera, desert.',
+        });
+      }
+      kategorija = rawKategorija;
+    }
+
+    let maxVrijeme;
+    if (rawMaxVrijeme !== undefined) {
+      const parsed = Number(rawMaxVrijeme);
+      if (!Number.isFinite(parsed) || parsed < 0) {
+        return res.status(400).json({
+          message: 'Maksimalno vrijeme pripreme mora biti pozitivan broj.',
+        });
+      }
+      maxVrijeme = parsed;
+    }
+
+    const recepti = await receptModel.getAllRecepti({ kategorija, maxVrijeme });
     res.status(200).json(recepti);
   } catch (err) {
     console.error('Greška pri dohvatanju recepata:', err);

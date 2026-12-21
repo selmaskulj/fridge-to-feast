@@ -1,7 +1,26 @@
 const pool = require('../config/db');
 
-const getAllRecepti = async () => {
-  const result = await pool.query('SELECT * FROM recept ORDER BY id DESC');
+const getAllRecepti = async ({ kategorija, maxVrijeme } = {}) => {
+  const uslovi = [];
+  const parametri = [];
+
+  if (kategorija) {
+    parametri.push(kategorija);
+    uslovi.push(`LOWER(kategorija) = LOWER($${parametri.length})`);
+  }
+
+  if (maxVrijeme !== undefined) {
+    parametri.push(maxVrijeme);
+    uslovi.push(`vrijeme_pripreme <= $${parametri.length}`);
+  }
+
+  let upit = 'SELECT * FROM recept';
+  if (uslovi.length > 0) {
+    upit += ` WHERE ${uslovi.join(' AND ')}`;
+  }
+  upit += ' ORDER BY id DESC';
+
+  const result = await pool.query(upit, parametri);
   return result.rows;
 };
 
