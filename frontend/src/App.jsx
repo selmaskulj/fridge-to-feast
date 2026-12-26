@@ -5,6 +5,9 @@ import { ProtectedRoute, PublicRoute } from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profil from './pages/Profil';
+import DodajRecept from './pages/DodajRecept';
+import UrediRecept from './pages/UrediRecept';
+import SviRecepti from './pages/SviRecepti';
 import './App.css';
 
 const PrivremenaStranica = ({ naslov, opis }) => (
@@ -49,15 +52,8 @@ function App() {
                   />
                 }
               />
-              <Route
-                path="/recepti"
-                element={
-                  <PrivremenaStranica
-                    naslov="📖 Svi recepti"
-                    opis="Ovdje uskoro stiže Aidin pregled svih dostupnih recepata."
-                  />
-                }
-              />
+              <Route path="/recepti" element={<SviRecepti />} />
+              <Route path="/recepti/:id" element={<SviRecepti />} />
 
               {/* Auth rute (samo za neprijavljene korisnike) */}
               <Route
@@ -90,10 +86,7 @@ function App() {
                 path="/dodaj-recept"
                 element={
                   <ProtectedRoute>
-                    <PrivremenaStranica
-                      naslov="✍️ Dodavanje novog recepta"
-                      opis="Ovdje uskoro stiže Aidina i Inesina forma za unos novog recepta i sastojaka."
-                    />
+                    <DodajRecept />
                   </ProtectedRoute>
                 }
               />
@@ -101,10 +94,7 @@ function App() {
                 path="/uredi-recept/:id"
                 element={
                   <ProtectedRoute>
-                    <PrivremenaStranica
-                      naslov="✏️ Uređivanje recepta"
-                      opis="Ovdje uskoro stiže forma za uređivanje odabranog recepta."
-                    />
+                    <UrediRecept />
                   </ProtectedRoute>
                 }
               />
