@@ -89,7 +89,7 @@ function DodajRecept() {
   return (
     <div className="stranica-kontejner">
       <div className="forma-kartica">
-        <h2>✍️ Dodaj novi recept</h2>
+        <h2>Dodaj novi recept</h2>
         <p className="opis-forme">
           Unesi osnovne podatke o receptu i potrebne sastojke kako bi bio dostupan u bazi.
         </p>

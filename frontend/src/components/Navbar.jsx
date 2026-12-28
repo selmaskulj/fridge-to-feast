@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { IkonaLogo, IkonaPlus } from './Ikone';
 
 const Navbar = () => {
   const { korisnik, prijavljen, odjava } = useAuth();
@@ -30,7 +31,9 @@ const Navbar = () => {
     <header className="navbar">
       <div className="navbar-kontejner">
         <Link to="/" className="navbar-logo" onClick={zatvoriMeni}>
-          <span className="logo-ikona">🥗</span>
+          <span className="logo-ikona-okvir">
+            <IkonaLogo />
+          </span>
           <span>Fridge to Feast</span>
         </Link>
 
@@ -41,7 +44,7 @@ const Navbar = () => {
           aria-label="Otvori ili zatvori meni"
           aria-expanded={meniOtvoren}
         >
-          {meniOtvoren ? '✕' : '☰'}
+          {meniOtvoren ? 'Zatvori' : 'Meni'}
         </button>
 
         <nav className={`navbar-linkovi ${meniOtvoren ? 'otvoren' : ''}`}>
@@ -69,7 +72,9 @@ const Navbar = () => {
                 className={({ isActive }) => (isActive ? 'nav-link aktivan' : 'nav-link')}
                 onClick={zatvoriMeni}
               >
-                + Novi recept
+                <span className="inline-ikona">
+                  <IkonaPlus /> Novi recept
+                </span>
               </NavLink>
 
               <div className="navbar-korisnik-grupa">
