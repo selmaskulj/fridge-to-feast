@@ -802,3 +802,208 @@ h4 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================= SVI RECEPTI, DETALJI I FORME RECEPATA ================= */
+.zaglavlje-stranice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.zaglavlje-stranice h2 {
+  font-size: 1.65rem;
+  color: var(--tekst);
+}
+
+.opis-forme {
+  color: var(--tekst-blagi);
+  font-size: 0.94rem;
+  margin-top: 0.25rem;
+}
+
+.poruka-greska {
+  background: var(--crvena-svijetla);
+  color: var(--crvena);
+  border: 1px solid #fecaca;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.poruka-uspjeh {
+  background: var(--zelena-svijetla);
+  color: var(--zelena-tamna);
+  border: 1px solid #bbf7d0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.filter-traka select,
+.filter-traka input {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--ivica);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tekst);
+  font-size: 0.95rem;
+}
+
+.mreza-recepata {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.recept-kartica-zaglavlje {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.oznaka-kategorije {
+  background: var(--zelena-svijetla);
+  color: var(--zelena-tamna);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.recept-vrijeme {
+  font-size: 0.85rem;
+  color: var(--tekst-blagi);
+  font-weight: 500;
+}
+
+.recept-opis {
+  color: var(--tekst-blagi);
+  font-size: 0.92rem;
+  flex: 1;
+}
+
+.recept-akcije {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.recept-akcije .btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.detalji-recepta-box {
+  background: var(--kartica);
+  border: 1px solid #bbf7d0;
+  border-left: 5px solid var(--zelena);
+  border-radius: var(--radijus);
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--sjena);
+}
+
+.detalji-zaglavlje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.detalji-uputstvo {
+  margin-top: 0.85rem;
+  white-space: pre-line;
+  color: var(--tekst);
+  line-height: 1.65;
+}
+
+.forma-kartica {
+  background: var(--kartica);
+  border: 1px solid var(--ivica);
+  border-radius: var(--radijus);
+  padding: 2rem;
+  max-width: 760px;
+  margin: 0 auto;
+  box-shadow: var(--sjena);
+}
+
+.forma-kartica h2 {
+  margin-bottom: 0.25rem;
+}
+
+.forma-kartica form {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.polje-forme {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.polje-forme label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tekst);
+}
+
+.polje-forme input,
+.polje-forme select,
+.polje-forme textarea {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid var(--ivica);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--tekst);
+}
+
+.polje-forme input:focus,
+.polje-forme select:focus,
+.polje-forme textarea:focus {
+  outline: none;
+  border-color: var(--zelena);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.red-forme {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.akcije-forme {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .red-forme {
+    grid-template-columns: 1fr;
+  }
+
+  .forma-kartica {
+    padding: 1.35rem;
+  }
+}
