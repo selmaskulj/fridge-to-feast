@@ -1,0 +1,440 @@
+/* ================= HERO / ZAGLAVLJE ================= */
+.frizider-hero {
+  background: linear-gradient(135deg, var(--zelena-svijetla) 0%, #f1f8f2 100%);
+  border: 1px solid #cce5ce;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.frizider-bedz {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--zelena-tamna);
+  border: 1px solid #cce5ce;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.frizider-hero h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--zelena-tamna);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+.frizider-hero p {
+  color: var(--tekst);
+  font-size: 0.96rem;
+  max-width: 560px;
+}
+
+.frizider-hero-brojac {
+  background: #ffffff;
+  border: 1px solid #cce5ce;
+  border-radius: 14px;
+  padding: 0.9rem 1.35rem;
+  text-align: center;
+  min-width: 140px;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.08);
+}
+
+.frizider-brojac-broj {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--zelena);
+  line-height: 1.1;
+}
+
+.frizider-brojac-tekst {
+  font-size: 0.8rem;
+  color: var(--tekst-blagi);
+  font-weight: 600;
+}
+
+/* ================= PANEL ZA ODABIR NAMIRNICA ================= */
+.frizider-panel {
+  background: var(--kartica);
+  border: 1px solid var(--ivica);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: var(--sjena);
+  margin-bottom: 2rem;
+}
+
+.frizider-unos-forma {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.frizider-unos-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.72rem 0.95rem;
+  border: 1px solid var(--ivica);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: var(--tekst);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.frizider-unos-input::placeholder {
+  color: #9ca3af;
+}
+
+.frizider-unos-input:focus {
+  outline: none;
+  border-color: var(--zelena);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.frizider-kategorije {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.frizider-kategorija-naslov {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tekst-blagi);
+  margin-bottom: 0.5rem;
+}
+
+.frizider-cipovi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.frizider-cip {
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--ivica);
+  background-color: #ffffff;
+  color: var(--tekst);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.frizider-cip:hover {
+  border-color: var(--zelena);
+  color: var(--zelena-tamna);
+  background-color: var(--zelena-svijetla);
+}
+
+.frizider-cip.odabrano {
+  background-color: var(--zelena);
+  border-color: var(--zelena);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ================= ODABRANE NAMIRNICE & AKCIJA ================= */
+.frizider-odabrano-sekcija {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--ivica);
+}
+
+.frizider-odabrano-zaglavlje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.frizider-odabrano-zaglavlje h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tekst);
+}
+
+.frizider-odabrano-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.frizider-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--zelena-svijetla);
+  color: var(--zelena-tamna);
+  border: 1px solid #bbf7d0;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.frizider-tag-ukloni {
+  background: none;
+  border: none;
+  color: var(--zelena-tamna);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.1rem;
+}
+
+.frizider-tag-ukloni:hover {
+  color: var(--crvena);
+}
+
+.frizider-prazan-odabir {
+  font-size: 0.9rem;
+  color: var(--tekst-blagi);
+  margin-bottom: 1.15rem;
+}
+
+.frizider-akcije {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.frizider-pretraga-btn {
+  padding: 0.75rem 1.65rem;
+  font-size: 0.98rem;
+}
+
+/* ================= REZULTATI PRETRAGE ================= */
+.frizider-rezultati-zaglavlje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.frizider-rezultati-zaglavlje h2 {
+  font-size: 1.45rem;
+  color: var(--tekst);
+}
+
+.frizider-rezultati-meta {
+  font-size: 0.9rem;
+  color: var(--tekst-blagi);
+}
+
+.frizider-filter-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--tekst);
+  cursor: pointer;
+  background: var(--kartica);
+  border: 1px solid var(--ivica);
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+}
+
+.frizider-filter-checkbox input {
+  accent-color: var(--zelena);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.frizider-rezultati-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.frizider-kartica {
+  background: var(--kartica);
+  border: 1px solid var(--ivica);
+  border-radius: 14px;
+  padding: 1.4rem;
+  box-shadow: var(--sjena);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.frizider-kartica:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.frizider-kartica-vrh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.frizider-kartica-naslov {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--tekst);
+  line-height: 1.3;
+}
+
+.frizider-vrijeme {
+  font-size: 0.84rem;
+  color: var(--tekst-blagi);
+  font-weight: 500;
+}
+
+/* ================= PROCENAT POKLAPANJA ================= */
+.frizider-poklapanje-blok {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.frizider-poklapanje-tekst {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.frizider-procenat-visoko {
+  color: var(--zelena-tamna);
+}
+
+.frizider-procenat-srednje {
+  color: var(--narandzasta);
+}
+
+.frizider-procenat-nisko {
+  color: var(--crvena);
+}
+
+.frizider-napredak-traka {
+  width: 100%;
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.frizider-napredak-ispuna {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.frizider-napredak-ispuna.visoko {
+  background-color: var(--zelena);
+}
+
+.frizider-napredak-ispuna.srednje {
+  background-color: var(--narandzasta);
+}
+
+.frizider-napredak-ispuna.nisko {
+  background-color: #9ca3af;
+}
+
+/* ================= SASTOJCI NA KARTICI ================= */
+.frizider-sastojci-grupa h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--tekst-blagi);
+  margin-bottom: 0.4rem;
+}
+
+.frizider-mini-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.frizider-pill-ima,
+.frizider-pill-nedostaje {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+}
+
+.frizider-pill-ima {
+  background-color: var(--zelena-svijetla);
+  color: var(--zelena-tamna);
+  border: 1px solid #bbf7d0;
+}
+
+.frizider-pill-nedostaje {
+  background-color: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.frizider-sve-spremno {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--zelena-tamna);
+  background-color: var(--zelena-svijetla);
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+}
+
+.frizider-bez-sastojaka {
+  font-size: 0.86rem;
+  color: var(--tekst-blagi);
+  font-style: italic;
+}
+
+.frizider-kartica-akcije {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ivica);
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .frizider-hero,
+  .frizider-panel {
+    padding: 1.25rem;
+  }
+
+  .frizider-hero h1 {
+    font-size: 1.55rem;
+  }
+
+  .frizider-rezultati-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .frizider-pretraga-btn {
+    width: 100%;
+  }
+}

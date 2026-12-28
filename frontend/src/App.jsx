@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import { ProtectedRoute, PublicRoute } from './components/ProtectedRoute';
+import MojFrizider from './pages/MojFrizider';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profil from './pages/Profil';
@@ -9,18 +10,6 @@ import DodajRecept from './pages/DodajRecept';
 import UrediRecept from './pages/UrediRecept';
 import SviRecepti from './pages/SviRecepti';
 import './App.css';
-
-const PrivremenaStranica = ({ naslov, opis }) => (
-  <div className="stranica-kontejner">
-    <div className="prazno-stanje">
-      <h2>{naslov}</h2>
-      <p>{opis}</p>
-      <Link to="/profil" className="btn btn-primarna">
-        Idi na moj profil
-      </Link>
-    </div>
-  </div>
-);
 
 const StranicaNijePronadjena = () => (
   <div className="stranica-kontejner">
@@ -43,15 +32,7 @@ function App() {
           <main className="glavni-sadrzaj">
             <Routes>
               {/* Javne rute */}
-              <Route
-                path="/"
-                element={
-                  <PrivremenaStranica
-                    naslov="🥗 Moj frižider"
-                    opis="Ovdje uskoro stiže Inesin ekran za odabir namirnica i pretragu recepata."
-                  />
-                }
-              />
+              <Route path="/" element={<MojFrizider />} />
               <Route path="/recepti" element={<SviRecepti />} />
               <Route path="/recepti/:id" element={<SviRecepti />} />
 
