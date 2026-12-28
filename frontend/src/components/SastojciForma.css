@@ -1,0 +1,263 @@
+/* ================= KARTICA FORME (Dodaj / Uredi recept) ================= */
+.forma-kartica {
+  max-width: 760px;
+  margin: 0.5rem auto 2rem;
+  background: var(--kartica);
+  border: 1px solid var(--ivica);
+  border-radius: 16px;
+  padding: 2.25rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.forma-kartica h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--tekst);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+.opis-forme {
+  color: var(--tekst-blagi);
+  font-size: 0.94rem;
+  margin-bottom: 1.6rem;
+}
+
+.forma-kartica form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.polje-forme {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.polje-forme label {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--tekst);
+}
+
+.polje-forme input,
+.polje-forme select,
+.polje-forme textarea {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  border: 1px solid var(--ivica);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: var(--tekst);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.polje-forme input::placeholder,
+.polje-forme textarea::placeholder {
+  color: #9ca3af;
+}
+
+.polje-forme input:focus,
+.polje-forme select:focus,
+.polje-forme textarea:focus {
+  outline: none;
+  border-color: var(--zelena);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.polje-forme textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.55;
+}
+
+.red-forme {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.akcije-forme {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ivica);
+}
+
+.poruka-greska,
+.poruka-uspjeh {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+.poruka-greska {
+  background: var(--crvena-svijetla);
+  color: var(--crvena);
+  border: 1px solid #fecaca;
+}
+
+.poruka-uspjeh {
+  background: var(--zelena-svijetla);
+  color: var(--zelena-tamna);
+  border: 1px solid #bbf7d0;
+}
+
+/* ================= SEKCIJA ZA SASTOJKE ================= */
+.sastojci-sekcija {
+  margin-top: 1.75rem;
+  padding: 1.5rem;
+  background: #f9fbf9;
+  border: 1px solid #e2ece3;
+  border-radius: 14px;
+}
+
+.sastojci-zaglavlje {
+  margin-bottom: 1.1rem;
+}
+
+.sastojci-zaglavlje h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--tekst);
+  margin-bottom: 0.2rem;
+}
+
+.sastojci-zaglavlje p {
+  font-size: 0.86rem;
+  color: var(--tekst-blagi);
+}
+
+.sastojci-unos-red {
+  display: grid;
+  grid-template-columns: 1fr 190px auto;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+  align-items: stretch;
+}
+
+.sastojci-unos-red input,
+.sastojak-uredi-red input {
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  border: 1px solid var(--ivica);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: var(--tekst);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sastojci-unos-red input:focus,
+.sastojak-uredi-red input:focus {
+  outline: none;
+  border-color: var(--zelena);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.sastojci-unos-red .btn {
+  border-radius: 10px;
+  padding: 0.68rem 1.2rem;
+  white-space: nowrap;
+}
+
+.sastojci-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sastojak-stavka {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: 1px solid var(--ivica);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sastojak-stavka:hover {
+  border-color: #c8e6c9;
+  box-shadow: 0 3px 10px rgba(46, 125, 50, 0.06);
+}
+
+.sastojak-podaci {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.sastojak-naziv {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--tekst);
+}
+
+.sastojak-kolicina {
+  font-size: 0.82rem;
+  background: var(--zelena-svijetla);
+  color: var(--zelena-tamna);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.sastojak-akcije {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.sastojak-uredi-red {
+  display: grid;
+  grid-template-columns: 1fr 160px auto;
+  gap: 0.55rem;
+  width: 100%;
+  align-items: center;
+}
+
+.sastojci-prazno {
+  font-size: 0.9rem;
+  color: var(--tekst-blagi);
+  text-align: center;
+  padding: 1.35rem 1rem;
+  background: #ffffff;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .forma-kartica {
+    padding: 1.4rem;
+  }
+
+  .red-forme,
+  .sastojci-unos-red,
+  .sastojak-uredi-red {
+    grid-template-columns: 1fr;
+  }
+
+  .sastojak-stavka {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sastojak-akcije,
+  .akcije-forme {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}

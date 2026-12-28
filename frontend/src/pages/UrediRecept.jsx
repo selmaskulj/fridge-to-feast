@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import api from '../services/api';
+import SastojciForma from '../components/SastojciForma';
 
 const KATEGORIJE = ['doručak', 'ručak', 'večera', 'desert'];
 
@@ -125,71 +126,75 @@ function UrediRecept() {
         {ucitavanjePodataka ? (
           <p>Učitavanje podataka recepta...</p>
         ) : (
-          <form onSubmit={handleSubmit} noValidate>
-            <div className="polje-forme">
-              <label htmlFor="uredi-naziv">Naziv recepta</label>
-              <input
-                id="uredi-naziv"
-                type="text"
-                value={naziv}
-                onChange={(e) => setNaziv(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="red-forme">
+          <>
+            <form onSubmit={handleSubmit} noValidate>
               <div className="polje-forme">
-                <label htmlFor="uredi-kategorija">Kategorija</label>
-                <select
-                  id="uredi-kategorija"
-                  value={kategorija}
-                  onChange={(e) => setKategorija(e.target.value)}
-                >
-                  {KATEGORIJE.map((kat) => (
-                    <option key={kat} value={kat}>
-                      {kat.charAt(0).toUpperCase() + kat.slice(1)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="polje-forme">
-                <label htmlFor="uredi-vrijeme">Vrijeme pripreme (min)</label>
+                <label htmlFor="uredi-naziv">Naziv recepta</label>
                 <input
-                  id="uredi-vrijeme"
-                  type="number"
-                  min="1"
-                  value={vrijemePripreme}
-                  onChange={(e) => setVrijemePripreme(e.target.value)}
+                  id="uredi-naziv"
+                  type="text"
+                  value={naziv}
+                  onChange={(e) => setNaziv(e.target.value)}
                   required
                 />
               </div>
-            </div>
 
-            <div className="polje-forme">
-              <label htmlFor="uredi-uputstvo">Uputstvo</label>
-              <textarea
-                id="uredi-uputstvo"
-                rows="6"
-                value={uputstvo}
-                onChange={(e) => setUputstvo(e.target.value)}
-                required
-              />
-            </div>
+              <div className="red-forme">
+                <div className="polje-forme">
+                  <label htmlFor="uredi-kategorija">Kategorija</label>
+                  <select
+                    id="uredi-kategorija"
+                    value={kategorija}
+                    onChange={(e) => setKategorija(e.target.value)}
+                  >
+                    {KATEGORIJE.map((kat) => (
+                      <option key={kat} value={kat}>
+                        {kat.charAt(0).toUpperCase() + kat.slice(1)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-            <div className="akcije-forme">
-              <button
-                type="submit"
-                className="btn btn-primarna"
-                disabled={cuvanje}
-              >
-                {cuvanje ? 'Čuvanje...' : 'Sačuvaj izmjene'}
-              </button>
-              <Link to="/recepti" className="btn btn-sekundarna">
-                Nazad na recepte
-              </Link>
-            </div>
-          </form>
+                <div className="polje-forme">
+                  <label htmlFor="uredi-vrijeme">Vrijeme pripreme (min)</label>
+                  <input
+                    id="uredi-vrijeme"
+                    type="number"
+                    min="1"
+                    value={vrijemePripreme}
+                    onChange={(e) => setVrijemePripreme(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="polje-forme">
+                <label htmlFor="uredi-uputstvo">Uputstvo</label>
+                <textarea
+                  id="uredi-uputstvo"
+                  rows="6"
+                  value={uputstvo}
+                  onChange={(e) => setUputstvo(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="akcije-forme">
+                <button
+                  type="submit"
+                  className="btn btn-primarna"
+                  disabled={cuvanje}
+                >
+                  {cuvanje ? 'Čuvanje...' : 'Sačuvaj izmjene'}
+                </button>
+                <Link to="/recepti" className="btn btn-sekundarna">
+                  Nazad na recepte
+                </Link>
+              </div>
+            </form>
+
+            <SastojciForma receptId={id} />
+          </>
         )}
       </div>
     </div>
