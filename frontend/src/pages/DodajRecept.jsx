@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import SastojciForma from '../components/SastojciForma';
 
 const KATEGORIJE = ['doručak', 'ručak', 'večera', 'desert'];
 
 function DodajRecept() {
   const navigate = useNavigate();
+  const { korisnik } = useAuth();
 
   const [naziv, setNaziv] = useState('');
   const [kategorija, setKategorija] = useState('ručak');
@@ -51,32 +53,28 @@ function DodajRecept() {
         kategorija,
         vrijeme_pripreme: Number(vrijemePripreme),
         uputstvo: uputstvo.trim(),
+        korisnik_id: korisnik?.id,
       };
 
       const res = await api.post('/recepti', payload);
       const noviId = res.data?.id ?? res.data?.recept?.id;
 
+      // Spremi sve dodane sastojke za novokreirani recept
       if (noviId && sastojci.length > 0) {
-     await Promise.all(
-       sastojci.map((s) =>
-         api.post('/sastojci', {
-           naziv_sastojka: s.naziv_sastojka,
-           kolicina: s.kolicina,
-           recept_id: noviId,
-         })
-       )
-     );
-   }
-
-      if (noviId) {
-        navigate(`/uredi-recept/${noviId}`, {
-          state: { poruka: 'Recept je uspješno dodan.' },
-        });
-      } else {
-        navigate('/recepti', {
-          state: { poruka: 'Recept je uspješno dodan.' },
-        });
+        await Promise.all(
+          sastojci.map((s) =>
+            api.post('/sastojci', {
+              naziv_sastojka: s.naziv_sastojka,
+              kolicina: s.kolicina,
+              recept_id: noviId,
+            })
+          )
+        );
       }
+
+      navigate('/profil', {
+        state: { poruka: 'Recept i sastojci su uspješno sačuvani!' },
+      });
     } catch (err) {
       const backendPoruka =
         err.response?.data?.poruka ||
@@ -91,9 +89,9 @@ function DodajRecept() {
   return (
     <div className="stranica-kontejner">
       <div className="forma-kartica">
-        <h2>✍️ Dodaj novi recept</h2>
+        <h2>Dodaj novi recept</h2>
         <p className="opis-forme">
-          Unesi osnovne podatke o receptu kako bi bio dostupan u bazi.
+          Unesi osnovne podatke o receptu i potrebne sastojke kako bi bio dostupan u bazi.
         </p>
 
         {greska && <div className="poruka-greska">{greska}</div>}
@@ -154,6 +152,7 @@ function DodajRecept() {
           </div>
 
           <SastojciForma sastojci={sastojci} onChange={setSastojci} />
+
           <div className="akcije-forme">
             <button
               type="submit"

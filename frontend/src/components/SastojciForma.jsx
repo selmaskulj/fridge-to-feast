@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import api from '../services/api';
+import { IkonaPlus, IkonaUredi, IkonaObrisi } from './Ikone';
 import './SastojciForma.css';
 
-// Komponenta radi u dva režima:
-// 1. Ako dobije `receptId` (UrediRecept), čita i snima sastojke direktno u bazu.
-// 2. Ako nema `receptId` (DodajRecept), čuva sastojke u listi `sastojci` preko `onChange`.
 function SastojciForma({ receptId = null, sastojci = [], onChange = null }) {
   const jeApiRezim = Boolean(receptId);
 
@@ -21,14 +19,12 @@ function SastojciForma({ receptId = null, sastojci = [], onChange = null }) {
   const [greska, setGreska] = useState('');
   const [uspjeh, setUspjeh] = useState('');
 
-  // Sinhronizuj listu kada je komponenta u lokalnom režimu (DodajRecept)
   useEffect(() => {
     if (!jeApiRezim) {
       setLista(sastojci);
     }
   }, [jeApiRezim, sastojci]);
 
-  // Učitaj sastojke sa backenda kada uređujemo postojeći recept
   useEffect(() => {
     if (!jeApiRezim) return;
 
@@ -192,10 +188,8 @@ function SastojciForma({ receptId = null, sastojci = [], onChange = null }) {
   return (
     <section className="sastojci-sekcija">
       <div className="sastojci-zaglavlje">
-        <h3>🥕 Sastojci recepta</h3>
-        <p>
-          Dodajte, uredite ili uklonite potrebne namirnice i njihove količine.
-        </p>
+        <h3>Sastojci recepta</h3>
+        <p>Dodajte, uredite ili uklonite potrebne namirnice i njihove količine.</p>
       </div>
 
       {greska && <div className="alert alert-greska">{greska}</div>}
@@ -224,7 +218,7 @@ function SastojciForma({ receptId = null, sastojci = [], onChange = null }) {
           onClick={handleDodaj}
           disabled={obrada}
         >
-          + Dodaj
+          <IkonaPlus /> Dodaj
         </button>
       </div>
 
@@ -290,7 +284,7 @@ function SastojciForma({ receptId = null, sastojci = [], onChange = null }) {
                         onClick={() => zapocniUredjivanje(stavka)}
                         disabled={obrada}
                       >
-                        Uredi
+                        <IkonaUredi /> Uredi
                       </button>
                       <button
                         type="button"
@@ -298,7 +292,7 @@ function SastojciForma({ receptId = null, sastojci = [], onChange = null }) {
                         onClick={() => handleObrisi(stavka)}
                         disabled={obrada}
                       >
-                        Obriši
+                        <IkonaObrisi /> Obriši
                       </button>
                     </div>
                   </>

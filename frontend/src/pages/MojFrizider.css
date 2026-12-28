@@ -438,3 +438,69 @@
     width: 100%;
   }
 }
+
+.frizider-kontrole-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.frizider-kontrole-grid .frizider-unos-forma {
+  margin-bottom: 0;
+}
+
+.frizider-filter-ponudjenih {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--ivica);
+  border-radius: 8px;
+  background: var(--pozadina);
+  color: var(--tekst-blagi);
+}
+
+.frizider-filter-ponudjenih input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.65rem 0;
+  font-size: 0.92rem;
+  color: var(--tekst);
+}
+
+.frizider-filter-ponudjenih input:focus {
+  outline: none;
+}
+
+.btn-ocisti-input {
+  background: none;
+  border: none;
+  color: var(--tekst-blagi);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem;
+}
+
+.frizider-cip,
+.frizider-tag,
+.frizider-pill-ima,
+.frizider-vrijeme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.frizider-tag-ukloni {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .frizider-kontrole-grid {
+    grid-template-columns: 1fr;
+  }
+}

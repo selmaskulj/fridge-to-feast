@@ -12,7 +12,6 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use('/api/pretraga', pretragaRoutes);
 
 // Testna ruta za provjeru rada servera i konekcije sa bazom
 app.get('/api/test', async (req, res) => {
@@ -27,7 +26,7 @@ app.get('/api/test', async (req, res) => {
   }
 });
 
-// Glavne API rute
+// Glavne API rute aplikacije
 app.use('/api/auth', authRoutes);
 app.use('/api/recepti', receptRoutes);
 app.use('/api/sastojci', sastojakRoutes);

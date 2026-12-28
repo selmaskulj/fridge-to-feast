@@ -117,7 +117,7 @@ function UrediRecept() {
   return (
     <div className="stranica-kontejner">
       <div className="forma-kartica">
-        <h2>✏️ Uredi recept</h2>
+        <h2>Uredi recept</h2>
         <p className="opis-forme">Ažuriraj podatke za recept #{id}.</p>
 
         {uspjeh && <div className="poruka-uspjeh">{uspjeh}</div>}

@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
+import { IkonaSat, IkonaPlus, IkonaZatvori, IkonaUredi, IkonaObrisi } from '../components/Ikone';
 
 const Profil = () => {
   const { korisnik, azurirajKorisnika } = useAuth();
@@ -10,16 +11,13 @@ const Profil = () => {
   const [greska, setGreska] = useState('');
   const [porukaUspjeha, setPorukaUspjeha] = useState('');
 
-  // Uređivanje imena na profilu
   const [uredjivanjeImena, setUredjivanjeImena] = useState(false);
   const [novoIme, setNovoIme] = useState(korisnik?.ime || '');
 
-  // Filteri i sortiranje na profilu
   const [pretraga, setPretraga] = useState('');
   const [odabranaKategorija, setOdabranaKategorija] = useState('sve');
   const [sortiranje, setSortiranje] = useState('najnoviji');
 
-  // Stanje za potvrdu brisanja i detaljni pregled recepta
   const [idZaBrisanje, setIdZaBrisanje] = useState(null);
   const [brisanjeUToku, setBrisanjeUToku] = useState(false);
   const [odabraniRecept, setOdabraniRecept] = useState(null);
@@ -210,7 +208,7 @@ const Profil = () => {
 
         <div className="profil-akcije">
           <Link to="/dodaj-recept" className="btn btn-primarna">
-            + Objavi novi recept
+            <IkonaPlus /> Objavi novi recept
           </Link>
         </div>
       </section>
@@ -228,7 +226,9 @@ const Profil = () => {
           <span className="stat-opis">Prosječno vrijeme pripreme</span>
         </div>
         <div className="stat-kartica">
-          <span className="stat-vrijednost">{statistika.najcescaKategorija}</span>
+          <span className="stat-vrijednost" style={{ textTransform: 'capitalize' }}>
+            {statistika.najcescaKategorija}
+          </span>
           <span className="stat-opis">Najčešća kategorija</span>
         </div>
       </section>
@@ -261,7 +261,9 @@ const Profil = () => {
             >
               {kategorije.map((kat) => (
                 <option key={kat} value={kat}>
-                  {kat === 'sve' ? 'Sve kategorije' : kat}
+                  {kat === 'sve'
+                    ? 'Sve kategorije'
+                    : kat.charAt(0).toUpperCase() + kat.slice(1)}
                 </option>
               ))}
             </select>
@@ -285,9 +287,9 @@ const Profil = () => {
         ) : mojiRecepti.length === 0 ? (
           <div className="prazno-stanje">
             <h3>Još nemate objavljenih recepata</h3>
-            <p>Podijelite svoj prvi recept sa ostalim korisnicima aplikacije!</p>
+            <p>Podijelite svoj prvi recept sa ostalim korisnicima aplikacije.</p>
             <Link to="/dodaj-recept" className="btn btn-primarna">
-              Dodaj prvi recept
+              <IkonaPlus /> Dodaj prvi recept
             </Link>
           </div>
         ) : filtriraniISortiraniRecepti.length === 0 ? (
@@ -316,7 +318,8 @@ const Profil = () => {
                   </span>
                   {recept.vrijeme_pripreme && (
                     <span className="vrijeme-oznaka">
-                      ⏱ {recept.vrijeme_pripreme} min
+                      <IkonaSat />
+                      <span>{recept.vrijeme_pripreme} min</span>
                     </span>
                   )}
                 </div>
@@ -363,14 +366,14 @@ const Profil = () => {
                       to={`/uredi-recept/${recept.id}`}
                       className="btn btn-sekundarna btn-mala"
                     >
-                      Uredi
+                      <IkonaUredi /> Uredi
                     </Link>
                     <button
                       type="button"
                       className="btn btn-opasnost-outline btn-mala"
                       onClick={() => setIdZaBrisanje(recept.id)}
                     >
-                      Obriši
+                      <IkonaObrisi /> Obriši
                     </button>
                   </div>
                 )}
@@ -402,13 +405,16 @@ const Profil = () => {
                 onClick={() => setOdabraniRecept(null)}
                 aria-label="Zatvori"
               >
-                ✕
+                <IkonaZatvori />
               </button>
             </div>
 
             {odabraniRecept.vrijeme_pripreme && (
               <p className="modal-meta">
-                ⏱ Vrijeme pripreme: <strong>{odabraniRecept.vrijeme_pripreme} minuta</strong>
+                <IkonaSat />
+                <span>
+                  Vrijeme pripreme: <strong>{odabraniRecept.vrijeme_pripreme} minuta</strong>
+                </span>
               </p>
             )}
 

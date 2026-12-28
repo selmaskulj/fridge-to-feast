@@ -1,31 +1,99 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
+import {
+  IkonaSat,
+  IkonaPlus,
+  IkonaKvacica,
+  IkonaZatvori,
+  IkonaPretraga,
+  IkonaKopiraj,
+} from '../components/Ikone';
 import './MojFrizider.css';
 
-// Unaprijed ponuđene česte namirnice grupisane radi lakšeg odabira
 const KATEGORIJE_NAMIRNICA = [
   {
-    naziv: 'Osnovno',
-    stavke: ['Jaja', 'Mlijeko', 'Brašno', 'Ulje', 'Maslac', 'Šećer', 'So', 'Biber', 'Prašak za pecivo'],
+    naziv: 'Osnovno i začini',
+    stavke: [
+      'Jaja',
+      'Mlijeko',
+      'Brašno',
+      'Ulje',
+      'Maslac',
+      'Šećer',
+      'So',
+      'Biber',
+      'Prašak za pecivo',
+      'Crvena paprika',
+      'Origano',
+      'Bosiljak',
+      'Cimet',
+      'Med',
+      'Senf',
+    ],
   },
   {
-    naziv: 'Povrće',
-    stavke: ['Luk', 'Bijeli luk', 'Paradajz', 'Paprika', 'Krompir', 'Mrkva', 'Krastavac', 'Tikvica', 'Špinat'],
+    naziv: 'Povrće i mahunarke',
+    stavke: [
+      'Luk',
+      'Bijeli luk',
+      'Paradajz',
+      'Paprika',
+      'Krompir',
+      'Mrkva',
+      'Krastavac',
+      'Tikvica',
+      'Špinat',
+      'Brokula',
+      'Kupus',
+      'Grašak',
+      'Kukuruz',
+      'Grah',
+      'Gljive',
+    ],
   },
   {
-    naziv: 'Meso i mliječno',
-    stavke: ['Piletina', 'Mljeveno meso', 'Sir', 'Pavlaka', 'Jogurt', 'Šunka', 'Tuna'],
+    naziv: 'Meso, riba i mliječno',
+    stavke: [
+      'Piletina',
+      'Mljeveno meso',
+      'Sir',
+      'Feta sir',
+      'Parmezan',
+      'Pavlaka',
+      'Jogurt',
+      'Šunka',
+      'Tuna',
+    ],
   },
   {
-    naziv: 'Ostalo',
-    stavke: ['Riža', 'Tjestenina', 'Hljeb', 'Limun', 'Gljive', 'Kakao', 'Čokolada', 'Vanilin šećer'],
+    naziv: 'Žitarice, voće i ostalo',
+    stavke: [
+      'Riža',
+      'Tjestenina',
+      'Hljeb',
+      'Zobene pahuljice',
+      'Limun',
+      'Banana',
+      'Jabuka',
+      'Kakao',
+      'Čokolada',
+      'Vanilin šećer',
+    ],
   },
 ];
 
 function MojFrizider() {
-  const [odabraneNamirnice, setOdabraneNamirnice] = useState([]);
+  const [odabraneNamirnice, setOdabraneNamirnice] = useState(() => {
+    try {
+      const sacuvano = sessionStorage.getItem('frizider_namirnice');
+      return sacuvano ? JSON.parse(sacuvano) : [];
+    } catch {
+      return [];
+    }
+  });
   const [novaNamirnica, setNovaNamirnica] = useState('');
+  const [filterPonudjenih, setFilterPonudjenih] = useState('');
 
   const [rezultati, setRezultati] = useState([]);
   const [pretrazeno, setPretrazeno] = useState(false);
@@ -34,6 +102,10 @@ function MojFrizider() {
   const [ucitavanje, setUcitavanje] = useState(false);
   const [greska, setGreska] = useState('');
   const [kopiranId, setKopiranId] = useState(null);
+
+  useEffect(() => {
+    sessionStorage.setItem('frizider_namirnice', JSON.stringify(odabraneNamirnice));
+  }, [odabraneNamirnice]);
 
   const normalizuj = (tekst) => tekst.trim().toLowerCase();
 
@@ -56,12 +128,10 @@ function MojFrizider() {
     setGreska('');
     const ocisceno = novaNamirnica.trim();
 
-    if (!ocisceno) {
-      return;
-    }
+    if (!ocisceno) return;
 
     if (jeOdabrano(ocisceno)) {
-      setGreska(`Namirnica „${ocisceno}" je već dodana u vaš frižider.`);
+      setGreska(`Namirnica "${ocisceno}" je već dodana u vaš frižider.`);
       setNovaNamirnica('');
       return;
     }
@@ -122,6 +192,16 @@ function MojFrizider() {
     }
   };
 
+  const filtriraneKategorije = useMemo(() => {
+    const upit = normalizuj(filterPonudjenih);
+    if (!upit) return KATEGORIJE_NAMIRNICA;
+
+    return KATEGORIJE_NAMIRNICA.map((grupa) => ({
+      ...grupa,
+      stavke: grupa.stavke.filter((s) => normalizuj(s).includes(upit)),
+    })).filter((grupa) => grupa.stavke.length > 0);
+  }, [filterPonudjenih]);
+
   const vidljiviRezultati = useMemo(() => {
     if (!samoSaPoklapanjem) return rezultati;
     return rezultati.filter((r) => r.procenat_poklapanja > 0);
@@ -149,10 +229,10 @@ function MojFrizider() {
       <section className="frizider-hero">
         <div>
           <span className="frizider-bedz">Pametna pretraga recepata</span>
-          <h1>🥗 Moj Frižider</h1>
+          <h1>Moj frižider</h1>
           <p>
-            Odaberite namirnice koje trenutno imate kod kuće, a mi ćemo pronaći recepte
-            sortirane po procentu poklapanja i prikazati šta vam nedostaje za kupovinu.
+            Odaberite namirnice koje trenutno imate kod kuće, a aplikacija će pronaći
+            recepte sortirane po procentu poklapanja i izdvojiti šta vam nedostaje.
           </p>
         </div>
 
@@ -166,49 +246,77 @@ function MojFrizider() {
 
       {/* Panel za unos i odabir namirnica */}
       <section className="frizider-panel">
-        <form onSubmit={handleDodajNamirnicu} className="frizider-unos-forma">
-          <input
-            type="text"
-            className="frizider-unos-input"
-            placeholder="Upišite namirnicu (npr. jaja, piletina, paprika)..."
-            value={novaNamirnica}
-            onChange={(e) => setNovaNamirnica(e.target.value)}
-            aria-label="Unesite naziv namirnice"
-          />
-          <button type="submit" className="btn btn-sekundarna">
-            + Dodaj namirnicu
-          </button>
-        </form>
+        <div className="frizider-kontrole-grid">
+          <form onSubmit={handleDodajNamirnicu} className="frizider-unos-forma">
+            <input
+              type="text"
+              className="frizider-unos-input"
+              placeholder="Dodaj vlastitu namirnicu (npr. tikvica, kukuruz)..."
+              value={novaNamirnica}
+              onChange={(e) => setNovaNamirnica(e.target.value)}
+              aria-label="Unesite naziv namirnice"
+            />
+            <button type="submit" className="btn btn-sekundarna">
+              <IkonaPlus /> Dodaj
+            </button>
+          </form>
+
+          <div className="frizider-filter-ponudjenih">
+            <IkonaPretraga />
+            <input
+              type="text"
+              placeholder="Filtriraj ponuđene namirnice..."
+              value={filterPonudjenih}
+              onChange={(e) => setFilterPonudjenih(e.target.value)}
+            />
+            {filterPonudjenih && (
+              <button
+                type="button"
+                className="btn-ocisti-input"
+                onClick={() => setFilterPonudjenih('')}
+                aria-label="Očisti filter"
+              >
+                <IkonaZatvori />
+              </button>
+            )}
+          </div>
+        </div>
 
         <div className="frizider-kategorije">
-          {KATEGORIJE_NAMIRNICA.map((grupa) => (
-            <div key={grupa.naziv}>
-              <p className="frizider-kategorija-naslov">{grupa.naziv}</p>
-              <div className="frizider-cipovi">
-                {grupa.stavke.map((stavka) => {
-                  const aktivna = jeOdabrano(stavka);
-                  return (
-                    <button
-                      key={stavka}
-                      type="button"
-                      className={`frizider-cip ${aktivna ? 'odabrano' : ''}`}
-                      onClick={() => toggleNamirnica(stavka)}
-                      aria-pressed={aktivna}
-                    >
-                      {aktivna ? '✓ ' : ''}
-                      {stavka}
-                    </button>
-                  );
-                })}
+          {filtriraneKategorije.length === 0 ? (
+            <p className="frizider-prazan-odabir">
+              Nema ponuđene namirnice pod tim nazivom — dodajte je preko polja iznad.
+            </p>
+          ) : (
+            filtriraneKategorije.map((grupa) => (
+              <div key={grupa.naziv}>
+                <p className="frizider-kategorija-naslov">{grupa.naziv}</p>
+                <div className="frizider-cipovi">
+                  {grupa.stavke.map((stavka) => {
+                    const aktivna = jeOdabrano(stavka);
+                    return (
+                      <button
+                        key={stavka}
+                        type="button"
+                        className={`frizider-cip ${aktivna ? 'odabrano' : ''}`}
+                        onClick={() => toggleNamirnica(stavka)}
+                        aria-pressed={aktivna}
+                      >
+                        {aktivna && <IkonaKvacica />}
+                        <span>{stavka}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
 
         {/* Lista trenutno odabranih namirnica */}
         <div className="frizider-odabrano-sekcija">
           <div className="frizider-odabrano-zaglavlje">
-            <h2>U vašem frižideru ({odabraneNamirnice.length})</h2>
+            <h2>Odabrane namirnice ({odabraneNamirnice.length})</h2>
             {odabraneNamirnice.length > 0 && (
               <button
                 type="button"
@@ -222,20 +330,20 @@ function MojFrizider() {
 
           {odabraneNamirnice.length === 0 ? (
             <p className="frizider-prazan-odabir">
-              Još niste odabrali nijednu namirnicu. Kliknite na dugmad iznad ili upišite vlastitu namirnicu.
+              Još niste odabrali nijednu namirnicu. Kliknite na stavke iznad ili upišite vlastitu namirnicu.
             </p>
           ) : (
             <div className="frizider-odabrano-lista">
               {odabraneNamirnice.map((namirnica) => (
                 <span key={namirnica} className="frizider-tag">
-                  {namirnica}
+                  <span>{namirnica}</span>
                   <button
                     type="button"
                     className="frizider-tag-ukloni"
                     onClick={() => handleUkloniNamirnicu(namirnica)}
                     aria-label={`Ukloni ${namirnica}`}
                   >
-                    ×
+                    <IkonaZatvori />
                   </button>
                 </span>
               ))}
@@ -255,7 +363,8 @@ function MojFrizider() {
               onClick={handlePretrazi}
               disabled={ucitavanje || odabraneNamirnice.length === 0}
             >
-              {ucitavanje ? 'Pretražujem...' : 'Pronađi recepte'}
+              <IkonaPretraga />
+              <span>{ucitavanje ? 'Pretražujem...' : 'Pronađi recepte'}</span>
             </button>
           </div>
         </div>
@@ -265,7 +374,7 @@ function MojFrizider() {
       {ucitavanje && (
         <div className="status-poruka">
           <div className="spinner"></div>
-          <p>Tražim recepte koji se najviše poklapaju sa vašim frižiderom...</p>
+          <p>Tražim recepte koji se najviše poklapaju sa vašim namirnicama...</p>
         </div>
       )}
 
@@ -307,7 +416,7 @@ function MojFrizider() {
               </p>
               {rezultati.length === 0 ? (
                 <Link to="/dodaj-recept" className="btn btn-primarna">
-                  + Dodaj recept
+                  <IkonaPlus /> Dodaj recept
                 </Link>
               ) : (
                 <button
@@ -338,14 +447,14 @@ function MojFrizider() {
                       {recept.vrijeme_pripreme !== undefined &&
                         recept.vrijeme_pripreme !== null && (
                           <span className="frizider-vrijeme">
-                            ⏱ {recept.vrijeme_pripreme} min
+                            <IkonaSat />
+                            <span>{recept.vrijeme_pripreme} min</span>
                           </span>
                         )}
                     </div>
 
                     <h3 className="frizider-kartica-naslov">{recept.naziv}</h3>
 
-                    {/* Procenat poklapanja i traka napretka */}
                     <div className="frizider-poklapanje-blok">
                       <div className="frizider-poklapanje-tekst">
                         <span>Poklapanje sastojaka</span>
@@ -371,7 +480,7 @@ function MojFrizider() {
                             <div className="frizider-mini-lista">
                               {poklopljeni.map((s) => (
                                 <span key={s} className="frizider-pill-ima">
-                                  ✓ {s}
+                                  <IkonaKvacica /> {s}
                                 </span>
                               ))}
                             </div>
@@ -391,7 +500,7 @@ function MojFrizider() {
                           </div>
                         ) : (
                           <div className="frizider-sve-spremno">
-                            Imate sve sastojke za ovaj recept!
+                            Imate sve sastojke za ovaj recept.
                           </div>
                         )}
                       </>
@@ -410,9 +519,15 @@ function MojFrizider() {
                           className="btn btn-outline btn-mala"
                           onClick={() => handleKopirajKupovinu(recept)}
                         >
-                          {kopiranId === recept.id
-                            ? '✓ Kopirano!'
-                            : 'Kopiraj za kupovinu'}
+                          {kopiranId === recept.id ? (
+                            <>
+                              <IkonaKvacica /> Kopirano
+                            </>
+                          ) : (
+                            <>
+                              <IkonaKopiraj /> Lista za kupovinu
+                            </>
+                          )}
                         </button>
                       )}
                     </div>
