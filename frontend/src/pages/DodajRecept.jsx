@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import SastojciForma from '../components/SastojciForma';
 
 const KATEGORIJE = ['doručak', 'ručak', 'večera', 'desert'];
 
@@ -11,6 +12,7 @@ function DodajRecept() {
   const [kategorija, setKategorija] = useState('ručak');
   const [vrijemePripreme, setVrijemePripreme] = useState('');
   const [uputstvo, setUputstvo] = useState('');
+  const [sastojci, setSastojci] = useState([]);
 
   const [greska, setGreska] = useState('');
   const [ucitavanje, setUcitavanje] = useState(false);
@@ -53,6 +55,18 @@ function DodajRecept() {
 
       const res = await api.post('/recepti', payload);
       const noviId = res.data?.id ?? res.data?.recept?.id;
+
+      if (noviId && sastojci.length > 0) {
+     await Promise.all(
+       sastojci.map((s) =>
+         api.post('/sastojci', {
+           naziv_sastojka: s.naziv_sastojka,
+           kolicina: s.kolicina,
+           recept_id: noviId,
+         })
+       )
+     );
+   }
 
       if (noviId) {
         navigate(`/uredi-recept/${noviId}`, {
@@ -139,6 +153,7 @@ function DodajRecept() {
             />
           </div>
 
+          <SastojciForma sastojci={sastojci} onChange={setSastojci} />
           <div className="akcije-forme">
             <button
               type="submit"
